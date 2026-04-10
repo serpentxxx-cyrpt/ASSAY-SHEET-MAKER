@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+    <title>Fire Assay Sheet F-12</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #auth-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; color: #fff; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            font-family: Arial, sans-serif; text-align: center;
+        }
+        body.locked #auth-wrapper { display: none; }
+    </style>
+</head>
+<body class="locked" oncontextmenu="return false;">
+    <!-- ACCESS PASSWORD -->
+    <div id="auth-overlay">
+        <h1 style="font-size: 3rem; letter-spacing: 5px;">SECURITY LOCK</h1>
+    </div>
+
+    <div id="auth-wrapper">
+        <!-- INPUT INTERFACE -->
+        <div id="ui-panel">
+            <h1 style="margin-bottom: 25px;">ASSAY DATA ENTRY PANEL</h1>
+            
+            <div class="input-grid">
+                <div class="form-group"><label>JOB NAME</label><input type="text" id="in-jobName" placeholder="e.g. Job_01"></div>
+                <div class="form-group"><label>DATE</label><input type="date" id="in-date"></div>
+                <div class="form-group"><label>FIRE NO</label><input type="text" id="in-fireNo" placeholder="e.g. 05th"></div>
+            </div>
+
+            <div class="input-grid-quart">
+                <div class="form-group"><label>CG1 (M1)</label><input type="number" step="0.001" id="in-cg1"></div>
+                <div class="form-group"><label>CG2 (M1)</label><input type="number" step="0.001" id="in-cg2"></div>
+                <div class="form-group"><label>CG3 (M2)</label><input type="number" step="0.001" id="in-cg3"></div>
+                <div class="form-group"><label>CG4 (M2)</label><input type="number" step="0.001" id="in-cg4"></div>
+            </div>
+
+            <div id="table-input-container">
+                <table class="assay-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">SL.</th>
+                            <th>SAMPLE NO</th>
+                            <th>M1 MG (WEIGHT)</th>
+                            <th>FR PPT (REPORT)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="input-list-body"></tbody>
+                </table>
+            </div>
+
+            <div class="input-grid" style="margin-top: 20px;">
+                <div class="form-group"><label>SILVER (MG)</label><input type="number" step="0.001" id="in-silver" value="310"></div>
+                <div class="form-group"><label>CU (MG)</label><input type="number" step="0.001" id="in-cu" placeholder="Enter CU"></div>
+                <div class="form-group"><label>LEAD (GM)</label><input type="number" step="0.001" id="in-lead" placeholder="Enter Lead"></div>
+            </div>
+
+            <button id="generate-btn" onclick="generateSheet()">GENERATE FINAL A4 REPORT</button>
+        </div>
+
+        <!-- PRINT PREVIEW (A4) -->
+        <div id="print-area-wrapper">
+            <div id="print-area" class="a4-page">
+                <div class="sheet-header">
+                    <div class="header-cell" style="padding: 2mm 1mm;">MK AHC FORMAT NO F - 12</div>
+                    <div class="header-cell uppercase" style="padding: 2mm 1mm;">FIRE ASSAY SHEET</div>
+                    <div class="header-cell uppercase" style="padding: 2mm 1mm;">FIRE SHEET</div>
+                    <div class="header-cell" style="padding: 2mm 1mm;">FIRE NO... <span id="out-fireNo"></span></div>
+                </div>
+                <div class="sub-header">
+                    <div style="font-size: 14pt;">DATE :- <span id="out-date"></span></div>
+                    <div style="font-size: 16pt;">&Delta; = <span id="out-delta"></span></div>
+                </div>
+
+                <table class="assay-table">
+                    <thead>
+                        <tr>
+                            <th>SL NO</th>
+                            <th>SAMPLE NO</th>
+                            <th>SAMPLE WEIGHT<br>(M1) MG</th>
+                            <th>WEIGHT OF CORNET<br>(M2) MG</th>
+                            <th>WEIGHT OF<br>SILVER MG</th>
+                            <th>WEIGHT OF<br>CU ADDED MG</th>
+                            <th>WEIGHT OF<br>LEAD ADDED GM</th>
+                            <th>FINENESS<br>REPORT (PPT)</th>
+                            <th>MEAN<br>FINENESS</th>
+                            <th>REMARKS<br>PASS/FAIL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="out-tableBody"></tbody>
+                </table>
+
+                <div class="footer-content">
+                    <div class="sig-area">SIGNATURE OF ASSAY MASTER AND DATE</div>
+                    <div id="out-timestamp" style="font-weight: bold;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div id="actions-panel" class="no-print">
+            <button onclick="goBack()" class="btn-back">BACK TO EDIT</button>
+            <button onclick="downloadAsJPG()" class="btn-save">SAVE AS JPG</button>
+            <button onclick="openGoogleSheet()" class="btn-sheet">GOOGLE SHEET</button>
+            <div class="copyright">&copy; TRIDIBESH ALL RIGHTS RESERVED 2026</div>
+        </div>
+    </div>
+
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
